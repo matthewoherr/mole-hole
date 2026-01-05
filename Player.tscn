@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcfyx3omcemb5"]
+
+[ext_resource type="Script" uid="uid://bl6b26cn38wq" path="res://player.gd" id="1_xhfnw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xhfnw"]
+radius = 0.495
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xhfnw"]
+points = PackedVector3Array(0.47424966, 0.6262796, 0.056653034, -0.48108408, -0.59771156, -0.06265849, -0.4784862, -0.5944644, 0.08615986, 0.38829297, -0.7826248, -0.12322969, -0.062623575, 0.59780115, -0.481065, -0.12133348, 0.59266293, 0.47108245, 0.17587228, -0.626185, 0.4441976, -0.4209913, 0.746655, -0.09246141, 0.11525342, -0.5614987, -0.47572875, 0.35217756, 0.68071485, -0.29882535, 0.11897084, 0.9757206, 0.08844779, -0.12500758, -0.977828, -0.06399091, -0.2974056, -0.5890954, -0.38581043, -0.20998469, -0.6806902, 0.4113115, 0.26266986, 0.5903481, 0.41024476, -0.38809136, 0.5926234, 0.29331717, 0.43727094, -0.49896166, 0.23187712, 0.4689051, -0.5308756, -0.15036277, -0.38579634, 0.58909255, -0.29742506, -0.093227364, 0.90406084, -0.2741205, 0.20734869, -0.90166235, 0.20737255, -0.15415311, 0.907687, 0.23910388, 0.0874714, -0.9051827, -0.27445704, -0.4810856, 0.5977135, -0.06265868, 0.26147366, 0.55823076, -0.41425654, 0.29330248, -0.5926222, -0.38810262, -0.3527402, -0.49568942, 0.34697402, -0.2744296, -0.8751095, 0.17804284, 0.20698029, 0.8401145, 0.29703224, 0.29973224, 0.87807, -0.12393431, 0.43963918, 0.5902157, -0.20943454, -0.273738, -0.8728807, -0.18345487)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_xhfnw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11277223, 0)
+mesh = SubResource("CapsuleMesh_xhfnw")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11277223, 0)
+shape = SubResource("ConvexPolygonShape3D_xhfnw")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50237334, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011808872, 0)
+
+[node name="Raycast" type="RayCast3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.037662268, 2.3841858e-07, -0.051984668)
+target_position = Vector3(0, -2.5, 0)
+
+[node name="Left Hit Timer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="Right Hit Timer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="Left Cooldown Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Right Cooldown Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Left Hit Timer" to="." method="_on_left_hit_timer_timeout"]
+[connection signal="timeout" from="Right Hit Timer" to="." method="_on_right_hit_timer_timeout"]
+[connection signal="timeout" from="Left Cooldown Timer" to="." method="_on_left_cooldown_timer_timeout"]
+[connection signal="timeout" from="Right Cooldown Timer" to="." method="_on_right_cooldown_timer_timeout"]
