@@ -21,6 +21,9 @@ const FOV_CHANGE = 1.5
 var l_ready: bool = true
 var r_ready: bool = true
 
+#stamina
+var stamina = 100
+
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = 9.8
 
@@ -43,14 +46,19 @@ func _physics_process(delta):
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+	
+	# Stamina Regeneration
+	if stamina < 100:
+		stamina = stamina + 0.25
 
 	# Handle Jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-	
+		stamina = stamina - 10
 	# Handle Sprint.
 	if Input.is_action_pressed("sprint"):
 		speed = SPRINT_SPEED
+		stamina = stamina - 0.5
 	else:
 		speed = WALK_SPEED
 
@@ -81,10 +89,12 @@ func _physics_process(delta):
 	
 	if Input.is_action_just_pressed("left arm") and l_ready:
 		l_ready = false
+		stamina = stamina - 25
 		$"Left Hit Timer".start()
 		$"Left Cooldown Timer".start()
 	if Input.is_action_just_pressed("right arm") and r_ready:
 		r_ready = false
+		stamina = stamina - 25
 		$"Right Hit Timer".start()
 		$"Right Cooldown Timer".start()
 
@@ -100,14 +110,14 @@ func _on_right_hit_timer_timeout() -> void:
 	$Head/Camera3D/Raycast.force_raycast_update()
 	if $Head/Camera3D/Raycast.is_colliding():
 		voxel_tool.mode = VoxelTool.MODE_REMOVE
-		voxel_tool.do_sphere($Head/Camera3D/Raycast.get_collision_point(), 1)
+		voxel_tool.do_sphere($Head/Camera3D/Raycast.get_collision_point(), 1.25)
 
 
 func _on_left_hit_timer_timeout() -> void:
 	$Head/Camera3D/Raycast.force_raycast_update()
 	if $Head/Camera3D/Raycast.is_colliding():
 		voxel_tool.mode = VoxelTool.MODE_REMOVE
-		voxel_tool.do_sphere($Head/Camera3D/Raycast.get_collision_point(), 1)
+		voxel_tool.do_sphere($Head/Camera3D/Raycast.get_collision_point(), 1.25)
 
 
 func _on_left_cooldown_timer_timeout() -> void:
