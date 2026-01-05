@@ -1,9 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://dcfyx3omcemb5"]
+[gd_scene load_steps=11 format=3 uid="uid://qj47nc68uvth"]
 
-[ext_resource type="Script" uid="uid://bl6b26cn38wq" path="res://player.gd" id="1_xhfnw"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_xhfnw"]
-radius = 0.495
+[ext_resource type="Script" path="res://player.gd" id="1_xhfnw"]
+[ext_resource type="ArrayMesh" uid="uid://b4noxcbdjl6s" path="res://Mole Character Model/Base Helmet V1 Blender.obj" id="2_wi0c6"]
+[ext_resource type="ArrayMesh" uid="uid://cic3v5g0dmlis" path="res://Mole Character Model/Eyebrows Neutral V1.obj" id="3_hp6x6"]
+[ext_resource type="ArrayMesh" uid="uid://cu6h7jn3kxakd" path="res://Mole Character Model/Base Head v1.obj" id="4_3tkgg"]
+[ext_resource type="ArrayMesh" uid="uid://d2il1fribbo6x" path="res://Mole Character Model/Mole Body V1.obj" id="5_l6ohk"]
+[ext_resource type="ArrayMesh" uid="uid://bhbw6qht0lejk" path="res://Mole Character Model/Mole Backpack V1.obj" id="6_oudfo"]
+[ext_resource type="ArrayMesh" uid="uid://beepg1dbo0awm" path="res://Mole Character Model/Mole Palm V1.obj" id="7_d6rpx"]
+[ext_resource type="ArrayMesh" uid="uid://b13k70i08an3i" path="res://Mole Character Model/Mole Nail V1.obj" id="8_r3kul"]
+[ext_resource type="ArrayMesh" uid="uid://w0eo38dx51sv" path="res://Mole Character Model/Mole Boot (Singular) V1.obj" id="9_jatw7"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xhfnw"]
 points = PackedVector3Array(0.47424966, 0.6262796, 0.056653034, -0.48108408, -0.59771156, -0.06265849, -0.4784862, -0.5944644, 0.08615986, 0.38829297, -0.7826248, -0.12322969, -0.062623575, 0.59780115, -0.481065, -0.12133348, 0.59266293, 0.47108245, 0.17587228, -0.626185, 0.4441976, -0.4209913, 0.746655, -0.09246141, 0.11525342, -0.5614987, -0.47572875, 0.35217756, 0.68071485, -0.29882535, 0.11897084, 0.9757206, 0.08844779, -0.12500758, -0.977828, -0.06399091, -0.2974056, -0.5890954, -0.38581043, -0.20998469, -0.6806902, 0.4113115, 0.26266986, 0.5903481, 0.41024476, -0.38809136, 0.5926234, 0.29331717, 0.43727094, -0.49896166, 0.23187712, 0.4689051, -0.5308756, -0.15036277, -0.38579634, 0.58909255, -0.29742506, -0.093227364, 0.90406084, -0.2741205, 0.20734869, -0.90166235, 0.20737255, -0.15415311, 0.907687, 0.23910388, 0.0874714, -0.9051827, -0.27445704, -0.4810856, 0.5977135, -0.06265868, 0.26147366, 0.55823076, -0.41425654, 0.29330248, -0.5926222, -0.38810262, -0.3527402, -0.49568942, 0.34697402, -0.2744296, -0.8751095, 0.17804284, 0.20698029, 0.8401145, 0.29703224, 0.29973224, 0.87807, -0.12393431, 0.43963918, 0.5902157, -0.20943454, -0.273738, -0.8728807, -0.18345487)
@@ -11,23 +16,90 @@ points = PackedVector3Array(0.47424966, 0.6262796, 0.056653034, -0.48108408, -0.
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_xhfnw")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11277223, 0)
-mesh = SubResource("CapsuleMesh_xhfnw")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11277223, 0)
-shape = SubResource("ConvexPolygonShape3D_xhfnw")
-
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50237334, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011808872, 0)
+transform = Transform3D(1, 0, -1.4901161e-07, 0, 1, 0, 1.4901161e-07, 0, 1, 0.020991147, 0.2705567, -0.27843696)
+cull_mask = 1048573
 
 [node name="Raycast" type="RayCast3D" parent="Head/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.037662268, 2.3841858e-07, -0.051984668)
 target_position = Vector3(0, -2.5, 0)
+
+[node name="Visible Body" type="MeshInstance3D" parent="Head"]
+layers = 2
+
+[node name="Body" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.61514556, 0.09520221)
+layers = 2
+skeleton = NodePath("../..")
+
+[node name="BaseHelmetV1Blender" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(0.29999995, 3.7252903e-08, 6.661338e-16, -9.947383e-16, -1.3113411e-08, 0.2999999, 3.7252903e-08, -0.29999995, -1.3113413e-08, 0.020991117, 1.1904439, -0.3238414)
+mesh = ExtResource("2_wi0c6")
+skeleton = NodePath("../../..")
+
+[node name="EyebrowsNeutralV1" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(-0.2, 0, 2.2351742e-08, 0, 0.19999999, 0, -2.2351742e-08, 0, -0.2, 0.51507056, 0.9386388, 0.16614503)
+mesh = ExtResource("3_hp6x6")
+
+[node name="BaseHeadV1" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(0.89999485, 0.0030111223, -0.000173253, 2.172712e-11, 0.051698, 0.8985139, 0.0030160695, -0.89850897, 0.05169771, -0.35900885, 0.60517824, -0.36984143)
+mesh = ExtResource("4_3tkgg")
+skeleton = NodePath("../../..")
+
+[node name="MoleBodyV1" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(2.2351742e-08, -0.18, -7.868048e-09, -1.655119e-16, -7.868048e-09, 0.18, -0.18, -2.2351742e-08, -1.110223e-15, -0.27900898, -0.9562993, 0.02515857)
+mesh = ExtResource("5_l6ohk")
+skeleton = NodePath("../../..")
+
+[node name="MoleBackpackV1" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(2.1855694e-08, -0.50000006, 0, -0.5, -2.1855694e-08, -9.198951e-16, -8.881784e-16, 0, -0.50000006, 0.62099123, 0.765, -0.71884143)
+mesh = ExtResource("6_oudfo")
+
+[node name="MolePalmL" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(-0.21504739, -0.124640554, 0.12891592, 1.7325799e-09, -0.20129964, -0.19462375, 0.17931701, -0.14947623, 0.15460348, 1.0520817, 1.063236, 0.079669684)
+mesh = ExtResource("7_d6rpx")
+
+[node name="MoleNailV1" type="MeshInstance3D" parent="Head/Body/MolePalmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 7.1054274e-15, 0, -7.1054274e-15, 1, 1.2013872, 1.1965113, 2.5052242)
+mesh = ExtResource("8_r3kul")
+skeleton = NodePath("../..")
+
+[node name="MoleNailV2" type="MeshInstance3D" parent="Head/Body/MolePalmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 7.1054274e-15, 0, -7.1054274e-15, 1, 0.49898982, 1.1079636, 2.62294)
+mesh = ExtResource("8_r3kul")
+
+[node name="MoleNailV3" type="MeshInstance3D" parent="Head/Body/MolePalmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 7.1054274e-15, 0, -7.1054274e-15, 1, -0.1816907, 1.196537, 2.5345192)
+mesh = ExtResource("8_r3kul")
+
+[node name="MolePalmR" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(-0.2457158, 0.08390561, -0.10480261, 3.321865e-09, -0.21857864, -0.17499544, -0.13425252, -0.15356836, 0.19181511, -0.03243029, 1.0868872, 0.6410067)
+mesh = ExtResource("7_d6rpx")
+skeleton = NodePath("../MolePalmL")
+
+[node name="MoleNailV1" type="MeshInstance3D" parent="Head/Body/MolePalmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-14, 0, -1.4210855e-14, 1, -0.09068787, 1.2141501, 2.4941444)
+mesh = ExtResource("8_r3kul")
+skeleton = NodePath("../..")
+
+[node name="MoleNailV2" type="MeshInstance3D" parent="Head/Body/MolePalmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-14, 0, -1.4210855e-14, 1, 0.5353632, 1.0772462, 2.614078)
+mesh = ExtResource("8_r3kul")
+
+[node name="MoleNailV3" type="MeshInstance3D" parent="Head/Body/MolePalmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-14, 0, -1.4210855e-14, 1, 1.2092607, 1.2160375, 2.5623622)
+mesh = ExtResource("8_r3kul")
+
+[node name="MoleBootL" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(0.9, 1.3411045e-07, 7.1054274e-15, -8.265982e-16, -3.9340254e-08, 0.90000015, 1.3411045e-07, -0.9, -3.934026e-08, -0.32900894, -1.2915814, 0.17780086)
+mesh = ExtResource("9_jatw7")
+
+[node name="MoleBootR" type="MeshInstance3D" parent="Head/Body"]
+transform = Transform3D(0.9, 1.3411045e-07, 7.1054274e-15, -8.265982e-16, -3.9340254e-08, 0.90000015, 1.3411045e-07, -0.9, -3.934026e-08, 0.37099105, -1.2915814, 0.17780092)
+mesh = ExtResource("9_jatw7")
 
 [node name="Left Hit Timer" type="Timer" parent="."]
 wait_time = 0.25
@@ -42,6 +114,10 @@ one_shot = true
 
 [node name="Right Cooldown Timer" type="Timer" parent="."]
 one_shot = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.1999998, 0, -1.4901161e-07, 0, 1.1999996, 0, 1.4901161e-07, 0, 1.1999998, 0.020991147, -0.33428264, -0.0980373)
+shape = SubResource("ConvexPolygonShape3D_xhfnw")
 
 [connection signal="timeout" from="Left Hit Timer" to="." method="_on_left_hit_timer_timeout"]
 [connection signal="timeout" from="Right Hit Timer" to="." method="_on_right_hit_timer_timeout"]

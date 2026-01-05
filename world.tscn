@@ -1,7 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://ckavqb25bdaul"]
+[gd_scene load_steps=9 format=3 uid="uid://bhh5oi85ly5ve"]
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_fj7yv"]
-[ext_resource type="PackedScene" uid="uid://dcfyx3omcemb5" path="res://Player.tscn" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://qj47nc68uvth" path="res://Player.tscn" id="2_tlwt5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2dftf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,7 +40,7 @@ generator = SubResource("VoxelGeneratorFlat_bcbcq")
 mesher = SubResource("VoxelMesherTransvoxel_js7pq")
 
 [node name="Player" parent="." node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_tlwt5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.262424, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.501081, 0)
 voxel_terrain = NodePath("../VoxelTerrain")
 
 [node name="VoxelViewer" type="VoxelViewer" parent="Player"]
