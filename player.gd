@@ -23,6 +23,7 @@ var r_ready: bool = true
 
 #stamina
 var stamina = 100
+var stamina_regen: bool = true
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = 9.8
@@ -33,7 +34,6 @@ var gravity = 9.8
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -48,19 +48,28 @@ func _physics_process(delta):
 		velocity.y -= gravity * delta
 	
 	# Stamina Regeneration
-	if stamina < 100:
+	if stamina < 100 and stamina_regen:
 		stamina = stamina + 0.25
+	if stamina < 0:
+		stamina = 0
+	$Head/Camera3D/Sprite3D/SubViewport/ProgressBar.value = stamina
 
 	# Handle Jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor() and stamina > 0:
+		stamina_regen = false
 		velocity.y = JUMP_VELOCITY
 		stamina = stamina - 10
+		$"Stamina Regen Timer".start()
 	# Handle Sprint.
-	if Input.is_action_pressed("sprint"):
+	if Input.is_action_pressed("sprint") and stamina > 0:
 		speed = SPRINT_SPEED
 		stamina = stamina - 0.5
 	else:
 		speed = WALK_SPEED
+	if Input.is_action_just_pressed("sprint") and stamina > 0:
+		stamina_regen = false
+	if Input.is_action_just_released("sprint"):
+		$"Stamina Regen Timer".start()
 
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir = Input.get_vector("left", "right", "up", "down")
@@ -87,16 +96,20 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("left arm") and l_ready:
+	if Input.is_action_just_pressed("left arm") and l_ready and stamina > 0:
 		l_ready = false
-		stamina = stamina - 25
+		stamina_regen = false
+		stamina = stamina - 20
 		$"Left Hit Timer".start()
 		$"Left Cooldown Timer".start()
-	if Input.is_action_just_pressed("right arm") and r_ready:
+		$"Stamina Regen Timer".start()
+	if Input.is_action_just_pressed("right arm") and r_ready and stamina > 0:
 		r_ready = false
-		stamina = stamina - 25
+		stamina_regen = false
+		stamina = stamina - 20
 		$"Right Hit Timer".start()
 		$"Right Cooldown Timer".start()
+		$"Stamina Regen Timer".start()
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
@@ -126,3 +139,8 @@ func _on_left_cooldown_timer_timeout() -> void:
 
 func _on_right_cooldown_timer_timeout() -> void:
 	r_ready = true
+	
+
+
+func _on_stamina_regen_timer_timeout() -> void:
+	stamina_regen = true

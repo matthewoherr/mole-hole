@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://qj47nc68uvth"]
+[gd_scene load_steps=12 format=3 uid="uid://qj47nc68uvth"]
 
 [ext_resource type="Script" uid="uid://bl6b26cn38wq" path="res://player.gd" id="1_xhfnw"]
 [ext_resource type="ArrayMesh" uid="uid://b4noxcbdjl6s" path="res://Mole Character Model/Base Helmet V1 Blender.obj" id="2_wi0c6"]
@@ -12,6 +12,9 @@
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xhfnw"]
 points = PackedVector3Array(0.47424966, 0.6262796, 0.056653034, -0.48108408, -0.59771156, -0.06265849, -0.4784862, -0.5944644, 0.08615986, 0.38829297, -0.7826248, -0.12322969, -0.062623575, 0.59780115, -0.481065, -0.12133348, 0.59266293, 0.47108245, 0.17587228, -0.626185, 0.4441976, -0.4209913, 0.746655, -0.09246141, 0.11525342, -0.5614987, -0.47572875, 0.35217756, 0.68071485, -0.29882535, 0.11897084, 0.9757206, 0.08844779, -0.12500758, -0.977828, -0.06399091, -0.2974056, -0.5890954, -0.38581043, -0.20998469, -0.6806902, 0.4113115, 0.26266986, 0.5903481, 0.41024476, -0.38809136, 0.5926234, 0.29331717, 0.43727094, -0.49896166, 0.23187712, 0.4689051, -0.5308756, -0.15036277, -0.38579634, 0.58909255, -0.29742506, -0.093227364, 0.90406084, -0.2741205, 0.20734869, -0.90166235, 0.20737255, -0.15415311, 0.907687, 0.23910388, 0.0874714, -0.9051827, -0.27445704, -0.4810856, 0.5977135, -0.06265868, 0.26147366, 0.55823076, -0.41425654, 0.29330248, -0.5926222, -0.38810262, -0.3527402, -0.49568942, 0.34697402, -0.2744296, -0.8751095, 0.17804284, 0.20698029, 0.8401145, 0.29703224, 0.29973224, 0.87807, -0.12393431, 0.43963918, 0.5902157, -0.20943454, -0.273738, -0.8728807, -0.18345487)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wi0c6"]
+viewport_path = NodePath("Head/Camera3D/Sprite3D/SubViewport")
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
@@ -87,6 +90,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-14, 0, -1.4210855e-14, 1, 1.20
 visibility_parent = NodePath("../..")
 layers = 4
 mesh = ExtResource("8_r3kul")
+
+[node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.65057254)
+layers = 4
+texture = SubResource("ViewportTexture_wi0c6")
+
+[node name="SubViewport" type="SubViewport" parent="Head/Camera3D/Sprite3D"]
+transparent_bg = true
+
+[node name="ProgressBar" type="ProgressBar" parent="Head/Camera3D/Sprite3D/SubViewport"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.80249
+offset_top = -13.5
+offset_right = 76.80249
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.25
+value = 100.0
 
 [node name="Body" type="MeshInstance3D" parent="Head"]
 transform = Transform3D(0.0023735166, 0, 0.9999972, 0, 1, 0, -0.9999972, 0, 0.0023735166, -0.088178754, -0.9763927, 0.0576787)
@@ -203,7 +229,11 @@ one_shot = true
 [node name="Right Cooldown Timer" type="Timer" parent="."]
 one_shot = true
 
+[node name="Stamina Regen Timer" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="timeout" from="Left Hit Timer" to="." method="_on_left_hit_timer_timeout"]
 [connection signal="timeout" from="Right Hit Timer" to="." method="_on_right_hit_timer_timeout"]
 [connection signal="timeout" from="Left Cooldown Timer" to="." method="_on_left_cooldown_timer_timeout"]
 [connection signal="timeout" from="Right Cooldown Timer" to="." method="_on_right_cooldown_timer_timeout"]
+[connection signal="timeout" from="Stamina Regen Timer" to="." method="_on_stamina_regen_timer_timeout"]
