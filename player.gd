@@ -29,7 +29,7 @@ var stamina_regen: bool = true
 var gravity = 9.8
 
 @onready var head = $Head
-@onready var camera = $Head/Camera3D
+@onready var camera = $Head/PlayerCamera
 
 
 func _ready():
@@ -52,7 +52,7 @@ func _physics_process(delta):
 		stamina = stamina + 0.25
 	if stamina < 0:
 		stamina = 0
-	$Head/Camera3D/Sprite3D/SubViewport/ProgressBar.value = stamina
+	# $Head/Camera3D/Sprite3D/SubViewport/ProgressBar.value = stamina
 
 	# Handle Jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor() and stamina > 0:
@@ -120,17 +120,17 @@ func _headbob(time) -> Vector3:
 
 func _on_right_hit_timer_timeout() -> void:
 
-	$Head/Camera3D/Raycast.force_raycast_update()
-	if $Head/Camera3D/Raycast.is_colliding():
+	$Head/PlayerCamera/Raycast.force_raycast_update()
+	if $Head/PlayerCamera/Raycast.is_colliding():
 		voxel_tool.mode = VoxelTool.MODE_REMOVE
-		voxel_tool.do_sphere($Head/Camera3D/Raycast.get_collision_point(), 1.25)
+		voxel_tool.do_sphere($Head/PlayerCamera/Raycast.get_collision_point(), 1.25)
 
 
 func _on_left_hit_timer_timeout() -> void:
-	$Head/Camera3D/Raycast.force_raycast_update()
-	if $Head/Camera3D/Raycast.is_colliding():
+	$Head/PlayerCamera/Raycast.force_raycast_update()
+	if $Head/PlayerCamera/Raycast.is_colliding():
 		voxel_tool.mode = VoxelTool.MODE_REMOVE
-		voxel_tool.do_sphere($Head/Camera3D/Raycast.get_collision_point(), 1.25)
+		voxel_tool.do_sphere($Head/PlayerCamera/Raycast.get_collision_point(), 1.25)
 
 
 func _on_left_cooldown_timer_timeout() -> void:

@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3 uid="uid://bhh5oi85ly5ve"]
+
+[ext_resource type="Shader" uid="uid://c2mb2x8vm56e3" path="res://transvoxel_terrain.gdshader" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://qj47nc68uvth" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://d0xa0bu5b6j06" path="res://textures/sides.png" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://inu7vtjylhdc" path="res://hud.tscn" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bmf5lnxuv4loi" path="res://textures/top.png" id="3_7mycd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2dftf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_bcbcq"]
+sky_material = SubResource("ProceduralSkyMaterial_2dftf")
+
+[sub_resource type="Environment" id="Environment_js7pq"]
+background_mode = 2
+sky = SubResource("Sky_bcbcq")
+ambient_light_color = Color(0.724788, 0.8055712, 0.9047137, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+render_priority = 0
+shader = ExtResource("1_h2yge")
+shader_parameter/u_transition_mask = 0
+shader_parameter/u_voxel_virtual_texture_tile_size = 0
+shader_parameter/u_voxel_virtual_texture_fade = 0.0
+shader_parameter/u_voxel_cell_size = 0.0
+shader_parameter/u_voxel_block_size = 0
+shader_parameter/u_voxel_virtual_texture_offset_scale = Vector4(0, 0, 0, 0)
+shader_parameter/u_lod_fade = Vector2(0, 0)
+shader_parameter/u_texture_top = ExtResource("3_7mycd")
+shader_parameter/u_texture_sides = ExtResource("2_lquwl")
+
+[sub_resource type="VoxelGeneratorFlat" id="VoxelGeneratorFlat_bcbcq"]
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_js7pq"]
+
+[node name="Main" type="Node3D"]
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Map" type="Node3D" parent="World"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World/Map"]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, -1.0937862, 4.858457, -0.21123767)
+layers = 3
+shadow_enabled = true
+shadow_caster_mask = 4294967291
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World/Map"]
+environment = SubResource("Environment_js7pq")
+
+[node name="VoxelTerrain" type="VoxelTerrain" parent="World/Map"]
+material_override = SubResource("ShaderMaterial_lquwl")
+generator = SubResource("VoxelGeneratorFlat_bcbcq")
+mesher = SubResource("VoxelMesherTransvoxel_js7pq")
+
+[node name="Player" parent="World" node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.501081, 0)
+voxel_terrain = NodePath("../Map/VoxelTerrain")
+
+[node name="VoxelViewer" type="VoxelViewer" parent="World/Player"]
+
+[node name="GameManager" type="Node3D" parent="."]
+
+[node name="UIManager" type="Node3D" parent="."]
+
+[node name="Hud" parent="UIManager" instance=ExtResource("3_1bvp3")]
