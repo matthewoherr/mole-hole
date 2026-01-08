@@ -13,4 +13,3 @@ func _process(delta: float) -> void:
 
 func _on_player_stamina_changed(stamina_value: Variant) -> void:
 	$Stamina.value = stamina_value
-	print(stamina_value)

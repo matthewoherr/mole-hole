@@ -21,6 +21,10 @@ const FOV_CHANGE = 1.5
 var l_ready: bool = true
 var r_ready: bool = true
 
+#climbing variables
+var climb_mode: bool = false
+var climb_cooldown: bool = false
+
 #stamina
 var stamina = 100
 var stamina_max = 100
@@ -53,20 +57,27 @@ func _physics_process(delta):
 	if stamina_regen and stamina < stamina_max:
 		stamina_change(0.25)
 	
+	# Handle Climbing Mode
+	if Input.is_action_just_pressed("climb_mode"):
+		if climb_mode:
+			climb_mode = false
+		else:
+			print("climb mode!")
+			climb_mode = true
+	
 	# Handle Jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor() and stamina > 0:
 		stamina_regen = false
 		velocity.y = JUMP_VELOCITY
 		stamina_change(-10)
 		$"Stamina Regen Timer".start()
-		print("functioncalled")
 		
 	# Handle Sprint.
 	if Input.is_action_pressed("sprint") and stamina > 0:
 		stamina_regen = false
 		speed = SPRINT_SPEED
 		stamina_change(-0.5)
-		if  stamina <= 0:
+		if stamina <= 0:
 			Input.action_release("sprint")
 			$"Stamina Regen Timer".start()
 	else:
@@ -99,20 +110,47 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("left arm") and l_ready and stamina > 0:
-		l_ready = false
-		stamina_regen = false
-		stamina_change(-20)
-		$"Left Hit Timer".start()
-		$"Left Cooldown Timer".start()
-		$"Stamina Regen Timer".start()
-	if Input.is_action_just_pressed("right arm") and r_ready and stamina > 0:
-		r_ready = false
-		stamina_regen = false
-		stamina_change(-20)
-		$"Right Hit Timer".start()
-		$"Right Cooldown Timer".start()
-		$"Stamina Regen Timer".start()
+	# Handle Player Actions
+	# Climbing Mode
+	print(climb_cooldown)
+	if climb_mode:
+		if stamina > 0:
+			if Input.is_action_pressed("left arm"):
+				stamina_regen = false
+			if Input.is_action_pressed("right arm"):
+				stamina_regen = false
+			if Input.is_action_pressed("left arm") or Input.is_action_pressed("right arm"):
+				stamina_change(-0.25)
+				climb_cooldown = true
+			if (
+				Input.is_action_pressed("left arm") == false 
+				and Input.is_action_pressed("right arm") == false
+				and climb_cooldown == true
+			):
+				climb_cooldown = false
+				$"Stamina Regen Timer".start()
+		else:
+			Input.action_release("left arm")
+			Input.action_release("right arm")
+			if climb_cooldown == true:
+				climb_cooldown = false
+				$"Stamina Regen Timer".start()
+	# Digging Mode
+	else:
+		if Input.is_action_just_pressed("left arm") and l_ready and stamina > 0:
+			l_ready = false
+			stamina_regen = false
+			stamina_change(-20)
+			$"Left Hit Timer".start()
+			$"Left Cooldown Timer".start()
+			$"Stamina Regen Timer".start()
+		if Input.is_action_just_pressed("right arm") and r_ready and stamina > 0:
+			r_ready = false
+			stamina_regen = false
+			stamina_change(-20)
+			$"Right Hit Timer".start()
+			$"Right Cooldown Timer".start()
+			$"Stamina Regen Timer".start()
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
@@ -129,7 +167,6 @@ func stamina_change(delta):
 	if stamina < 0:
 		stamina = 0
 	emit_signal("stamina_changed", stamina)
-	print("signal emitted")
 
 func _on_right_hit_timer_timeout() -> void:
 	$Head/PlayerCamera/Raycast.force_raycast_update()

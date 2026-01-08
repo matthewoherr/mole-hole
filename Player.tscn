@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cc5fba0mx0kf0"]
+[gd_scene load_steps=11 format=3 uid="uid://d3l8e5sapyube"]
 
 [ext_resource type="Script" uid="uid://bl6b26cn38wq" path="res://player.gd" id="1_xhfnw"]
 [ext_resource type="ArrayMesh" uid="uid://b4noxcbdjl6s" path="res://Mole Character Model/Base Helmet V1 Blender.obj" id="2_wi0c6"]
@@ -30,6 +30,8 @@ cull_mask = 1048573
 [node name="Raycast" type="RayCast3D" parent="Head/PlayerCamera"]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -4, 0)
+
+[node name="Climbing Raycast" type="RayCast3D" parent="Head/PlayerCamera"]
 
 [node name="Visible Body" type="MeshInstance3D" parent="Head/PlayerCamera"]
 transform = Transform3D(1, 0, 1.4901161e-07, 0, 1, 0, -1.4901161e-07, 0, 1, -0.015999556, -0.4041686, 0.2795653)
