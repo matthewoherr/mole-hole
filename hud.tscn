@@ -1,4 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://inu7vtjylhdc"]
+[gd_scene load_steps=4 format=3 uid="uid://inu7vtjylhdc"]
+
+[ext_resource type="Script" uid="uid://css8aml1tkeax" path="res://hud.gd" id="1_37p78"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2snw"]
 bg_color = Color(0.41981313, 0.41981313, 0.4198131, 1)
@@ -7,6 +9,7 @@ bg_color = Color(0.41981313, 0.41981313, 0.4198131, 1)
 bg_color = Color(1, 1, 1, 1)
 
 [node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_37p78")
 
 [node name="Stamina" type="ProgressBar" parent="."]
 anchors_preset = 2

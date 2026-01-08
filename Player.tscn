@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://qj47nc68uvth"]
+[gd_scene load_steps=11 format=3 uid="uid://cc5fba0mx0kf0"]
 
 [ext_resource type="Script" uid="uid://bl6b26cn38wq" path="res://player.gd" id="1_xhfnw"]
 [ext_resource type="ArrayMesh" uid="uid://b4noxcbdjl6s" path="res://Mole Character Model/Base Helmet V1 Blender.obj" id="2_wi0c6"]

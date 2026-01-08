@@ -23,7 +23,9 @@ var r_ready: bool = true
 
 #stamina
 var stamina = 100
+var stamina_max = 100
 var stamina_regen: bool = true
+signal stamina_changed(stamina_value)
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = 9.8
@@ -48,22 +50,21 @@ func _physics_process(delta):
 		velocity.y -= gravity * delta
 	
 	# Stamina Regeneration
-	if stamina < 100 and stamina_regen:
-		stamina = stamina + 0.25
-	if stamina < 0:
-		stamina = 0
-	# $Head/Camera3D/Sprite3D/SubViewport/ProgressBar.value = stamina
-
+	if stamina_regen and stamina < stamina_max:
+		stamina_change(0.25)
+	
 	# Handle Jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor() and stamina > 0:
 		stamina_regen = false
 		velocity.y = JUMP_VELOCITY
-		stamina = stamina - 10
+		stamina_change(-10)
 		$"Stamina Regen Timer".start()
+		print("functioncalled")
+		
 	# Handle Sprint.
 	if Input.is_action_pressed("sprint") and stamina > 0:
 		speed = SPRINT_SPEED
-		stamina = stamina - 0.5
+		stamina_change(-0.05)
 	else:
 		speed = WALK_SPEED
 	if Input.is_action_just_pressed("sprint") and stamina > 0:
@@ -99,14 +100,14 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("left arm") and l_ready and stamina > 0:
 		l_ready = false
 		stamina_regen = false
-		stamina = stamina - 20
+		stamina_change(-20)
 		$"Left Hit Timer".start()
 		$"Left Cooldown Timer".start()
 		$"Stamina Regen Timer".start()
 	if Input.is_action_just_pressed("right arm") and r_ready and stamina > 0:
 		r_ready = false
 		stamina_regen = false
-		stamina = stamina - 20
+		stamina_change(-20)
 		$"Right Hit Timer".start()
 		$"Right Cooldown Timer".start()
 		$"Stamina Regen Timer".start()
@@ -116,10 +117,19 @@ func _headbob(time) -> Vector3:
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
 	return pos
-
+	
+# Change the stamina of the player by "delta" between 0 and stamina maximum
+func stamina_change(delta):
+	if stamina <= stamina_max and stamina >= 0:
+		stamina += delta
+	if stamina > stamina_max:
+		stamina = stamina_max
+	if stamina < 0:
+		stamina = 0
+	emit_signal("stamina_changed", stamina)
+	print("signal emitted")
 
 func _on_right_hit_timer_timeout() -> void:
-
 	$Head/PlayerCamera/Raycast.force_raycast_update()
 	if $Head/PlayerCamera/Raycast.is_colliding():
 		voxel_tool.mode = VoxelTool.MODE_REMOVE
