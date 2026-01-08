@@ -63,12 +63,14 @@ func _physics_process(delta):
 		
 	# Handle Sprint.
 	if Input.is_action_pressed("sprint") and stamina > 0:
+		stamina_regen = false
 		speed = SPRINT_SPEED
-		stamina_change(-0.05)
+		stamina_change(-0.5)
+		if  stamina <= 0:
+			Input.action_release("sprint")
+			$"Stamina Regen Timer".start()
 	else:
 		speed = WALK_SPEED
-	if Input.is_action_just_pressed("sprint") and stamina > 0:
-		stamina_regen = false
 	if Input.is_action_just_released("sprint"):
 		$"Stamina Regen Timer".start()
 
