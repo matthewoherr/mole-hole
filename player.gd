@@ -3,7 +3,7 @@ extends CharacterBody3D
 var speed
 const WALK_SPEED = 5.0
 const SPRINT_SPEED = 8.0
-const CLIMB_SPEED = 1.0
+const CLIMB_SPEED = 5.0
 const JUMP_VELOCITY = 4.8
 const SENSITIVITY = 0.004
 
@@ -24,6 +24,9 @@ var r_ready: bool = true
 
 #climbing variables
 var climb_mode: bool = false
+var not_climbing: bool = true
+var left_grab
+var right_grab
 var climb_cooldown: bool = false
 
 #stamina
@@ -50,7 +53,7 @@ func _unhandled_input(event):
 
 func _physics_process(delta):
 	# Add the gravity.
-	if not is_on_floor():
+	if not is_on_floor() and not_climbing:
 		velocity.y -= gravity * delta
 
 	# Stamina Regeneration
@@ -114,21 +117,23 @@ func _physics_process(delta):
 	# Climbing Mode
 	if climb_mode:
 		if stamina > 0:
-			if Input.is_action_pressed("left arm"):
+			if Input.is_action_just_pressed("left arm"):
 				$"Head/PlayerCamera/Climbing Raycast".force_raycast_update()
-				var left_point = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
 				if $"Head/PlayerCamera/Climbing Raycast".is_colliding():
-					position = position.move_toward(left_point, CLIMB_SPEED * delta)
-				stamina_regen = false
-			if Input.is_action_pressed("right arm"):
+					left_grab = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
+			if Input.is_action_just_pressed("right arm"):
 				$"Head/PlayerCamera/Climbing Raycast".force_raycast_update()
-				var right_point = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
 				if $"Head/PlayerCamera/Climbing Raycast".is_colliding():
-					position = position.move_toward(right_point, CLIMB_SPEED * delta)
-				stamina_regen = false
+					right_grab = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
 			if Input.is_action_pressed("left arm") or Input.is_action_pressed("right arm"):
+				not_climbing = false
+				stamina_regen = false
+				position = position.move_toward(left_grab, CLIMB_SPEED * delta)
+				position = position.move_toward(right_grab, CLIMB_SPEED * delta)
 				stamina_change(-0.25)
 				climb_cooldown = true
+			else:
+				not_climbing = true
 			if (
 				Input.is_action_pressed("left arm") == false 
 				and Input.is_action_pressed("right arm") == false
