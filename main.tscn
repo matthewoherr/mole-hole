@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://bhh5oi85ly5ve"]
 
 [ext_resource type="Shader" uid="uid://c2mb2x8vm56e3" path="res://transvoxel_terrain.gdshader" id="1_h2yge"]
-[ext_resource type="PackedScene" path="res://Player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d3l8e5sapyube" path="res://Player.tscn" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://d0xa0bu5b6j06" path="res://textures/sides.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://inu7vtjylhdc" path="res://hud.tscn" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bmf5lnxuv4loi" path="res://textures/top.png" id="3_7mycd"]
@@ -66,7 +66,6 @@ shadow_caster_mask = 4294967291
 environment = SubResource("Environment_js7pq")
 
 [node name="VoxelTerrain" type="VoxelTerrain" parent="World/Map"]
-bounds = AABB(-536870900, -16, -536870900, 1073741800, 536870900, 1073741800)
 material_override = SubResource("ShaderMaterial_lquwl")
 stream = SubResource("VoxelStreamSQLite_lquwl")
 generator = SubResource("VoxelGeneratorFlat_bcbcq")
@@ -79,5 +78,5 @@ voxel_terrain = NodePath("../Map/VoxelTerrain")
 
 [node name="VoxelViewer" type="VoxelViewer" parent="World/Player"]
 
-[connection signal="stamina_changed" from="World/Player" to="World" method="_on_player_stamina_changed"]
 [connection signal="stamina_changed" from="World/Player" to="UIManager/Hud" method="_on_player_stamina_changed"]
+[connection signal="stamina_changed" from="World/Player" to="World" method="_on_player_stamina_changed"]

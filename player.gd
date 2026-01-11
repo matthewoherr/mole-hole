@@ -26,8 +26,8 @@ var climb_mode: bool = false
 var climb_cooldown: bool = false
 
 #stamina
-var stamina = 100
-var stamina_max = 100
+var stamina = 1000
+var stamina_max = 1000
 var stamina_regen: bool = true
 signal stamina_changed(stamina_value)
 
@@ -47,16 +47,15 @@ func _unhandled_input(event):
 		camera.rotate_x(-event.relative.y * SENSITIVITY)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
-
 func _physics_process(delta):
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
-	
+
 	# Stamina Regeneration
 	if stamina_regen and stamina < stamina_max:
 		stamina_change(0.25)
-	
+
 	# Handle Climbing Mode
 	if Input.is_action_just_pressed("climb_mode"):
 		if climb_mode:
@@ -64,14 +63,14 @@ func _physics_process(delta):
 		else:
 			print("climb mode!")
 			climb_mode = true
-	
+
 	# Handle Jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor() and stamina > 0:
 		stamina_regen = false
 		velocity.y = JUMP_VELOCITY
 		stamina_change(-10)
 		$"Stamina Regen Timer".start()
-		
+
 	# Handle Sprint.
 	if Input.is_action_pressed("sprint") and stamina > 0:
 		stamina_regen = false
@@ -103,7 +102,7 @@ func _physics_process(delta):
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	camera.transform.origin = _headbob(t_bob)
 	
-	# FOV
+	#FOV
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
@@ -112,10 +111,14 @@ func _physics_process(delta):
 	
 	# Handle Player Actions
 	# Climbing Mode
-	print(climb_cooldown)
 	if climb_mode:
 		if stamina > 0:
 			if Input.is_action_pressed("left arm"):
+				$"Head/PlayerCamera/Climbing Raycast".force_raycast_update()
+				print ($"Head/PlayerCamera/Climbing Raycast".get_collision_point())
+				if $"Head/PlayerCamera/Climbing Raycast".is_colliding():
+					position = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
+					
 				stamina_regen = false
 			if Input.is_action_pressed("right arm"):
 				stamina_regen = false
@@ -137,15 +140,13 @@ func _physics_process(delta):
 				$"Stamina Regen Timer".start()
 	# Digging Mode
 	else:
-		if Input.is_action_just_pressed("left arm") and l_ready and stamina > 0:
-			l_ready = false
+		if Input.is_action_just_pressed("left arm") and $"Left Cooldown Timer".is_stopped() and stamina > 0:
 			stamina_regen = false
 			stamina_change(-20)
 			$"Left Hit Timer".start()
 			$"Left Cooldown Timer".start()
 			$"Stamina Regen Timer".start()
-		if Input.is_action_just_pressed("right arm") and r_ready and stamina > 0:
-			r_ready = false
+		if Input.is_action_just_pressed("right arm") and $"Right Cooldown Timer".is_stopped() and stamina > 0:
 			stamina_regen = false
 			stamina_change(-20)
 			$"Right Hit Timer".start()
@@ -169,27 +170,16 @@ func stamina_change(delta):
 	emit_signal("stamina_changed", stamina)
 
 func _on_right_hit_timer_timeout() -> void:
-	$Head/PlayerCamera/Raycast.force_raycast_update()
-	if $Head/PlayerCamera/Raycast.is_colliding():
-		voxel_tool.mode = VoxelTool.MODE_REMOVE
-		voxel_tool.do_sphere($Head/PlayerCamera/Raycast.get_collision_point(), 1.25)
-
+		$Head/PlayerCamera/Raycast.force_raycast_update()
+		if $Head/PlayerCamera/Raycast.is_colliding():
+			voxel_tool.mode = VoxelTool.MODE_REMOVE
+			voxel_tool.do_sphere($Head/PlayerCamera/Raycast.get_collision_point(), 1.25)
 
 func _on_left_hit_timer_timeout() -> void:
-	$Head/PlayerCamera/Raycast.force_raycast_update()
-	if $Head/PlayerCamera/Raycast.is_colliding():
-		voxel_tool.mode = VoxelTool.MODE_REMOVE
-		voxel_tool.do_sphere($Head/PlayerCamera/Raycast.get_collision_point(), 1.25)
-
-
-func _on_left_cooldown_timer_timeout() -> void:
-	l_ready = true
-
-
-func _on_right_cooldown_timer_timeout() -> void:
-	r_ready = true
-	
-
+		$Head/PlayerCamera/Raycast.force_raycast_update()
+		if $Head/PlayerCamera/Raycast.is_colliding():
+			voxel_tool.mode = VoxelTool.MODE_REMOVE
+			voxel_tool.do_sphere($Head/PlayerCamera/Raycast.get_collision_point(), 1.25)
 
 func _on_stamina_regen_timer_timeout() -> void:
 	stamina_regen = true

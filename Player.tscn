@@ -32,6 +32,8 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 target_position = Vector3(0, -4, 0)
 
 [node name="Climbing Raycast" type="RayCast3D" parent="Head/PlayerCamera"]
+target_position = Vector3(0, -100, 0)
+hit_back_faces = false
 
 [node name="Visible Body" type="MeshInstance3D" parent="Head/PlayerCamera"]
 transform = Transform3D(1, 0, 1.4901161e-07, 0, 1, 0, -1.4901161e-07, 0, 1, -0.015999556, -0.4041686, 0.2795653)
@@ -39,7 +41,7 @@ layers = 4
 skeleton = NodePath("../..")
 
 [node name="MolePalmL2" type="MeshInstance3D" parent="Head/PlayerCamera/Visible Body"]
-transform = Transform3D(0.22470993, -0.14042889, 0.090471506, -0.16494301, -0.1625165, 0.15742338, -0.026441712, -0.17963311, -0.21314952, -0.91325945, 0.105660796, 0.33591902)
+transform = Transform3D(0.22470993, -0.14042889, 0.090471506, -0.16494301, -0.1625165, 0.15742338, -0.026441712, -0.17963311, -0.21314952, -0.9132594, 0.20956707, 0.0661577)
 visibility_parent = NodePath("..")
 layers = 4
 mesh = ExtResource("7_d6rpx")
@@ -65,7 +67,7 @@ layers = 4
 mesh = ExtResource("8_r3kul")
 
 [node name="MolePalmR2" type="MeshInstance3D" parent="Head/PlayerCamera/Visible Body"]
-transform = Transform3D(0.20406885, 0.14704359, -0.123020634, 0.1915272, -0.14833978, 0.14040169, 0.008558273, -0.18647644, -0.2086942, 0.17117062, -0.59855247, 0.33507)
+transform = Transform3D(0.20406885, 0.14704359, -0.123020634, 0.1915272, -0.14833978, 0.14040169, 0.008558273, -0.18647644, -0.2086942, 0.17117067, -0.5027313, -0.025706768)
 visibility_parent = NodePath("..")
 layers = 4
 mesh = ExtResource("7_d6rpx")
