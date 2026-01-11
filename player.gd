@@ -3,6 +3,7 @@ extends CharacterBody3D
 var speed
 const WALK_SPEED = 5.0
 const SPRINT_SPEED = 8.0
+const CLIMB_SPEED = 1.0
 const JUMP_VELOCITY = 4.8
 const SENSITIVITY = 0.004
 
@@ -108,19 +109,22 @@ func _physics_process(delta):
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	
 	move_and_slide()
-	
+
 	# Handle Player Actions
 	# Climbing Mode
 	if climb_mode:
 		if stamina > 0:
 			if Input.is_action_pressed("left arm"):
 				$"Head/PlayerCamera/Climbing Raycast".force_raycast_update()
-				print ($"Head/PlayerCamera/Climbing Raycast".get_collision_point())
+				var left_point = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
 				if $"Head/PlayerCamera/Climbing Raycast".is_colliding():
-					position = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
-					
+					position = position.move_toward(left_point, CLIMB_SPEED * delta)
 				stamina_regen = false
 			if Input.is_action_pressed("right arm"):
+				$"Head/PlayerCamera/Climbing Raycast".force_raycast_update()
+				var right_point = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
+				if $"Head/PlayerCamera/Climbing Raycast".is_colliding():
+					position = position.move_toward(right_point, CLIMB_SPEED * delta)
 				stamina_regen = false
 			if Input.is_action_pressed("left arm") or Input.is_action_pressed("right arm"):
 				stamina_change(-0.25)
