@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cuek47c86f54l"]
+
+[ext_resource type="Script" uid="uid://81tlvlorf7rh" path="res://pregen_1.gd" id="1_0imjl"]
+
+[node name="Pregen 1" type="Node3D"]
+script = ExtResource("1_0imjl")

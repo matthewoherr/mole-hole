@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://bhh5oi85ly5ve"]
+[gd_scene load_steps=15 format=3 uid="uid://bhh5oi85ly5ve"]
 
 [ext_resource type="Shader" uid="uid://c2mb2x8vm56e3" path="res://transvoxel_terrain.gdshader" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://d3l8e5sapyube" path="res://Player.tscn" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://d0xa0bu5b6j06" path="res://textures/sides.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://inu7vtjylhdc" path="res://hud.tscn" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bmf5lnxuv4loi" path="res://textures/top.png" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cuek47c86f54l" path="res://pregen_1.tscn" id="5_7mycd"]
 
 [sub_resource type="GDScript" id="GDScript_272bh"]
 
@@ -71,6 +72,9 @@ stream = SubResource("VoxelStreamSQLite_lquwl")
 generator = SubResource("VoxelGeneratorFlat_bcbcq")
 mesher = SubResource("VoxelMesherTransvoxel_js7pq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Pregen 1" parent="World/Map" instance=ExtResource("5_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.152372)
 
 [node name="Player" parent="World" node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_h2yge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.918414, 0)
