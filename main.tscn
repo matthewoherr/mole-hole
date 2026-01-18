@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bhh5oi85ly5ve"]
+[gd_scene load_steps=14 format=3 uid="uid://bhh5oi85ly5ve"]
 
 [ext_resource type="Shader" uid="uid://c2mb2x8vm56e3" path="res://transvoxel_terrain.gdshader" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://d3l8e5sapyube" path="res://player.tscn" id="2_h2yge"]
@@ -36,15 +36,11 @@ shader_parameter/u_lod_fade = Vector2(0, 0)
 shader_parameter/u_texture_top = ExtResource("3_7mycd")
 shader_parameter/u_texture_sides = ExtResource("2_lquwl")
 
-[sub_resource type="VoxelStreamSQLite" id="VoxelStreamSQLite_lquwl"]
-
 [sub_resource type="VoxelGeneratorFlat" id="VoxelGeneratorFlat_bcbcq"]
 
 [sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_js7pq"]
 
 [node name="Main" type="Node3D"]
-
-[node name="Node3D" type="Node3D" parent="."]
 
 [node name="GameManager" type="Node3D" parent="."]
 
@@ -68,18 +64,19 @@ environment = SubResource("Environment_js7pq")
 
 [node name="VoxelTerrain" type="VoxelTerrain" parent="World/Map"]
 material_override = SubResource("ShaderMaterial_lquwl")
-stream = SubResource("VoxelStreamSQLite_lquwl")
 generator = SubResource("VoxelGeneratorFlat_bcbcq")
 mesher = SubResource("VoxelMesherTransvoxel_js7pq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Pregen 1" parent="World/Map/VoxelTerrain" node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("5_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+voxel_terrain = NodePath("..")
 
 [node name="Player" parent="World" node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_h2yge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.918414, 0)
 voxel_terrain = NodePath("../Map/VoxelTerrain")
 
 [node name="VoxelViewer" type="VoxelViewer" parent="World/Player"]
-
-[node name="Pregen 1" parent="World" instance=ExtResource("5_7mycd")]
 
 [connection signal="stamina_changed" from="World/Player" to="UIManager/Hud" method="_on_player_stamina_changed"]
 [connection signal="stamina_changed" from="World/Player" to="World" method="_on_player_stamina_changed"]
