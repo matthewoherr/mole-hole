@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://bhh5oi85ly5ve"]
+[gd_scene load_steps=15 format=3 uid="uid://bhh5oi85ly5ve"]
 
 [ext_resource type="Shader" uid="uid://c2mb2x8vm56e3" path="res://transvoxel_terrain.gdshader" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://d3l8e5sapyube" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://d0xa0bu5b6j06" path="res://textures/sides.png" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://inu7vtjylhdc" path="res://hud.tscn" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bmf5lnxuv4loi" path="res://textures/top.png" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cuek47c86f54l" path="res://pregen_1.tscn" id="5_7mycd"]
 
 [sub_resource type="GDScript" id="GDScript_272bh"]
 
@@ -77,6 +78,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.918414, 0)
 voxel_terrain = NodePath("../Map/VoxelTerrain")
 
 [node name="VoxelViewer" type="VoxelViewer" parent="World/Player"]
+
+[node name="Pregen 1" parent="World" instance=ExtResource("5_7mycd")]
 
 [connection signal="stamina_changed" from="World/Player" to="UIManager/Hud" method="_on_player_stamina_changed"]
 [connection signal="stamina_changed" from="World/Player" to="World" method="_on_player_stamina_changed"]

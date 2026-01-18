@@ -125,13 +125,18 @@ func _physics_process(delta):
 				$"Head/PlayerCamera/Climbing Raycast".force_raycast_update()
 				if $"Head/PlayerCamera/Climbing Raycast".is_colliding():
 					right_grab = $"Head/PlayerCamera/Climbing Raycast".get_collision_point()
-			if Input.is_action_pressed("left arm") or Input.is_action_pressed("right arm"):
+			if Input.is_action_pressed("left arm"):
 				not_climbing = false
 				stamina_regen = false
 				position = position.move_toward(left_grab, CLIMB_SPEED * delta)
-				position = position.move_toward(right_grab, CLIMB_SPEED * delta)
-				stamina_change(-0.25)
 				climb_cooldown = true
+			if  Input.is_action_pressed("right arm"):
+				not_climbing = false
+				stamina_regen = false
+				position = position.move_toward(right_grab, CLIMB_SPEED * delta)
+				climb_cooldown = true
+			if Input.is_action_pressed("left arm") or Input.is_action_pressed("right arm"):
+				stamina_change(-0.25)
 			else:
 				not_climbing = true
 			if (
